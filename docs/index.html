@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVNU | Centre d'Administration Souverain (PRCR)</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Correctif Dropdown DSFR-Style */
+        .fr-nav__item { position: relative; list-style: none; }
+        .fr-nav__btn {
+            background: none; border: none; padding: 1rem;
+            cursor: pointer; font-weight: 700; color: var(--gov-text);
+            display: flex; align-items: center;
+        }
+        .fr-menu {
+            display: none; position: absolute; top: 100%; left: 0;
+            background: var(--gov-white); border: 1px solid var(--gov-border);
+            box-shadow: var(--shadow); min-width: 220px; z-index: 2000;
+            padding: 0.5rem 0;
+        }
+        .fr-nav__item:hover .fr-menu { display: block; }
+        .fr-menu__link {
+            display: block; padding: 0.75rem 1rem;
+            text-decoration: none; color: var(--gov-text); font-size: 0.9rem;
+        }
+        .fr-menu__link:hover { background: var(--gov-light); color: var(--gov-blue); }
+        
+        /* Layout Missions */
+        .mission-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+        .mission-card { background: var(--gov-white); padding: 1.2rem; border-top: 4px solid var(--gov-blue); box-shadow: var(--shadow); }
+        .critical { border-top-color: var(--gov-red); }
+    </style>
+</head>
+<body>
+    <header role="banner" class="gov-header">
+        <div class="gov-logo">
+            RÉPUBLIQUE<br>DU NUMÉRIQUE
+            <p class="gov-motto">Liberté, Égalité, Algorithme</p>
+        </div>
+        
+        <nav class="gov-nav" role="navigation" aria-label="Menu principal">
+            <ul class="nav-list" style="display: flex; gap: 1rem;">
+                <li><a href="index.html" class="active">/DASHBOARD</a></li>
+                
+                <li class="fr-nav__item">
+                    <button class="fr-nav__btn" aria-expanded="false" aria-controls="menu-tools">
+                        BOÎTE À OUTILS ▼
+                    </button>
+                    <div class="fr-menu" id="menu-tools">
+                        <a href="terminal.html" class="fr-menu__link">💾 Terminal de Mining</a>
+                        <a href="missions.html" class="fr-menu__link">🎯 Hub de Missions</a>
+                        <a href="economie.html" class="fr-menu__link">📊 Analyse Fiscale (TVA)</a>
+                        <a href="rup.html" class="fr-menu__link">💸 Versement RUP</a>
+                    </div>
+                </li>
+                
+                <li><a href="cvnu.html">/CVNU</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <aside class="left-aside">
+            <div class="status-card critical">
+                <h3>ALERTE PRÉCARITÉ</h3>
+                <p style="font-size: 0.8rem; color: var(--gov-red);">STATUT : SOLDE NUL (0€)</p>
+                <div class="stat-row"><span>XP :</span> <strong>480/1000</strong></div>
+                <progress value="480" max="1000" style="width: 100%;"></progress>
+                <div class="stat-row"><span>RUP ESTIMÉ :</span> <strong>750€</strong></div>
+            </div>
+
+            <div class="command-panel">
+                <h4>INDEXATION RAPIDE</h4>
+                <button onclick="location.href='terminal.html'" class="cta-mini" style="width:100%; margin-bottom:5px;">ACTIVER TERMINAL</button>
+                <button class="cta-mini" style="width:100%; background:#666;">/PERIMETER</button>
+            </div>
+        </aside>
+
+        <section class="main-viewer" style="background: #f0f2f5;">
+            <div class="content-header">
+                <h2>Juridiction de Sortie de Crise</h2>
+                <p>Convertissez votre temps de calcul en ressources monétisables.</p>
+            </div>
+
+            <div class="mission-grid">
+                <article class="mission-card">
+                    <span class="badge" style="background: var(--gov-accent); color: white; padding: 2px 5px; font-size: 0.7rem;">DISPONIBLE</span>
+                    <h4>Configuration du Nœud "GitHub CDN"</h4>
+                    <p style="font-size: 0.85rem; margin: 10px 0;">Optimisez le déploiement statique pour valider la première strate de revenus.</p>
+                    <div class="stat-row"><span>Prime :</span> <strong>+120 UTMi</strong></div>
+                    <button class="cta-mini" onclick="window.location.href='terminal.html'">LANCER MISSION</button>
+                </article>
+
+                <article class="mission-card" style="opacity: 0.6;">
+                    <span class="badge" style="background: #666; color: white; padding: 2px 5px; font-size: 0.7rem;">VERROUILLÉ</span>
+                    <h4>Audit Fiscal Llama-3</h4>
+                    <p style="font-size: 0.85rem; margin: 10px 0;">Nécessite le passage au LVL 2 pour débloquer les algorithmes de taxation.</p>
+                    <div class="stat-row"><span>Requis :</span> <strong>1000 XP</strong></div>
+                </article>
+            </div>
+
+            <div class="map-section" style="margin-top: 2rem;">
+                <h3>Cartographie Tactique (/map)</h3>
+                <div style="background: #000; color: #0f0; padding: 1rem; font-family: monospace; border-radius: 4px;">
+                    <pre>
+[ZONE_A] -- (0€) -- [DETRESSE]
+   |
+[TERMINAL] <--- VOUS ÊTES ICI
+   |
+[HUB_VALEUR] -- [+120 UTMi] -- [SURVIE]
+                    </pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="hud-footer" style="padding: 1rem; border-top: 1px solid var(--gov-border); font-size: 0.75rem; text-align: center;">
+        SOUVERAINETÉ CVNU | PROTOCOLE PRCR | J-28 CYCLE INITIAL
+    </footer>
+</body>
+</html>

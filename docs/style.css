@@ -1,0 +1,152 @@
+/* --- VARIABLES DE JURIDIDCTION (DSFR COMPLIANT) --- */
+:root {
+    --gov-blue: #000091; 
+    --gov-red: #E1000F;
+    --gov-light: #F5F7FA;
+    --gov-white: #FFFFFF;
+    --gov-text: #1E1E1E;
+    --gov-accent: #27AE60; /* Couleur du RUP et de la croissance */
+    --gov-border: #CECECE;
+    --shadow-state: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* --- RESET & STRUCTURE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    background-color: var(--gov-light);
+    color: var(--gov-text);
+    font-family: var(--font-main);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- HEADER SOUVERAIN --- */
+.gov-header {
+    background: var(--gov-white);
+    padding: 1rem 2rem;
+    border-bottom: 2px solid var(--gov-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+}
+
+.gov-logo {
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    border-left: 4px solid var(--gov-blue);
+    padding-left: 10px;
+}
+
+.gov-nav a {
+    text-decoration: none;
+    color: var(--gov-text);
+    margin-left: 1.5rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.gov-nav a.active { color: var(--gov-blue); border-bottom: 2px solid var(--gov-blue); }
+
+/* --- DASHBOARD LAYOUT --- */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+/* --- SIDEBAR (STATUT SYSTÈME) --- */
+.left-aside {
+    background: var(--gov-white);
+    border-right: 1px solid var(--gov-border);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.status-card {
+    background: var(--gov-light);
+    padding: 1rem;
+    border-left: 4px solid var(--gov-accent);
+}
+
+.status-card h3 { font-size: 0.8rem; margin-bottom: 1rem; color: #666; }
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+progress { width: 100%; height: 8px; accent-color: var(--gov-blue); }
+
+/* --- MAIN VIEWER (CARTE & CHAT) --- */
+.main-viewer {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+    background: #ebedefff;
+}
+
+.ascii-map-container {
+    flex: 1;
+    background: #000;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    padding: 2rem;
+    border-radius: 4px;
+    overflow: auto;
+    box-shadow: inset 0 0 10px #00ff0033;
+}
+
+/* --- INTERFACE CHATBOT --- */
+.chatbot-interface {
+    height: 300px;
+    background: var(--gov-white);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--gov-border);
+    border-radius: 4px;
+}
+
+.chat-window {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    font-size: 0.9rem;
+}
+
+.sys-msg { color: var(--gov-blue); font-weight: bold; }
+.bot-msg { background: #f0f0f5; padding: 0.5rem; border-radius: 4px; margin-bottom: 0.5rem; }
+
+.input-group {
+    display: flex;
+    border-top: 1px solid var(--gov-border);
+}
+
+.input-group input {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    outline: none;
+}
+
+.cta-gov {
+    background: var(--gov-blue);
+    color: white;
+    border: none;
+    padding: 0 2rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- TAX ANIMATION --- */
+.tax-color { color: var(--gov-red); }

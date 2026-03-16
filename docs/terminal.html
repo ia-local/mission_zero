@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr" data-fr-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVNU | Terminal de Mining Souverain</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Styles spécifiques au Terminal */
+        .terminal-wrapper {
+            background: #000;
+            color: #00ff41;
+            font-family: 'Courier New', monospace;
+            height: 70vh;
+            margin: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .terminal-output { flex: 1; overflow-y: auto; margin-bottom: 1rem; }
+        .terminal-input-row { display: flex; align-items: center; border-top: 1px solid #004411; padding-top: 10px; }
+        .prompt { color: #00ff41; font-weight: bold; margin-right: 10px; }
+        #cmd-input {
+            background: transparent; border: none; color: #00ff41;
+            font-family: inherit; font-size: 1rem; width: 100%; outline: none;
+        }
+        .sys-info { color: #00bfff; }
+        .sys-warn { color: #ff4500; }
+        .sys-success { color: #32cd32; }
+
+        /* Correctif Dropdown DSFR */
+        .fr-nav__item { position: relative; list-style: none; }
+        .fr-menu {
+            display: none; position: absolute; top: 100%; left: 0;
+            background: white; border: 1px solid #ccc; padding: 0.5rem 0; z-index: 3000;
+        }
+        .fr-nav__item:hover .fr-menu { display: block; }
+        .fr-menu__link { display: block; padding: 0.5rem 1rem; text-decoration: none; color: #1e1e1e; }
+    </style>
+</head>
+<body>
+    <header role="banner" class="gov-header">
+        <div class="gov-logo">RÉPUBLIQUE<br>DU NUMÉRIQUE</div>
+        <nav class="gov-nav">
+            <ul style="display: flex; gap: 1rem; list-style: none;">
+                <li><a href="index.html">/DASHBOARD</a></li>
+                <li class="fr-nav__item">
+                    <button class="fr-nav__btn">BOÎTE À OUTILS ▼</button>
+                    <div class="fr-menu">
+                        <a href="terminal.html" class="fr-menu__link">💾 Terminal de Mining</a>
+                        <a href="missions.html" class="fr-menu__link">🎯 Hub de Missions</a>
+                        <a href="economie.html" class="fr-menu__link">📊 Analyse Fiscale</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="terminal-wrapper">
+            <div class="terminal-output" id="output">
+                <p class="sys-info">[CVNU-OS] Initialisation du Kernel...</p>
+                <p class="sys-info">[AUTH] Utilisateur identifié : CITOYEN_ZÉRO</p>
+                <p class="sys-warn">[ALERTE] Solde critique : 0.00€ - Activation du mode survie.</p>
+                <p>[INFO] Tapez '/help' pour la liste des décrets d'indexation.</p>
+            </div>
+            <div class="terminal-input-row">
+                <span class="prompt">CVNU@ADMIN:~$</span>
+                <input type="text" id="cmd-input" autofocus autocomplete="off">
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const output = document.getElementById('output');
+        const input = document.getElementById('cmd-input');
+
+        const commands = {
+            '/help': () => "Commandes : /map, /audit, /save, /mine, /status",
+            '/map': () => "INDEXATION CARTOGRAPHIQUE :\n[ZONE_0] -> [TERMINAL] -> [WEB_CDN]",
+            '/status': () => "Niveau: 1 | XP: 480 | RUP: 750€ | TVA: 6.8%",
+            '/mine': () => {
+                setTimeout(() => {
+                    log("SUCCESS: Nœud GitHub CDN configuré. +120 UTMi générés.", "sys-success");
+                    log("TAX_IA: -8.16 UTMi collectés (6.8%).", "sys-warn");
+                    log("Net crédité : 111.84 UTMi.", "sys-success");
+                }, 1000);
+                return "Mining en cours sur le périmètre 'Survie'...";
+            },
+            '/audit': () => "BRUT: 120.00 | TVA_IA: 8.16 | NET: 111.84",
+            '/save': () => "ADN_WARP compilé dans le registre local."
+        };
+
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const val = input.value.trim();
+                log(`<span class="prompt">CVNU@ADMIN:~$</span> ${val}`);
+                
+                if (commands[val]) {
+                    log(commands[val]());
+                } else {
+                    log(`ERREUR: Commande '${val}' inconnue de la juridiction.`, "sys-warn");
+                }
+                
+                input.value = '';
+                output.scrollTop = output.scrollHeight;
+            }
+        });
+
+        function log(msg, className = "") {
+            const p = document.createElement('p');
+            if (className) p.className = className;
+            p.innerHTML = msg.replace(/\n/g, '<br>');
+            output.appendChild(p);
+        }
+    </script>
+</body>
+</html>
